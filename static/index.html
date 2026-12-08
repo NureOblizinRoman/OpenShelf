@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Open Shelf – книжковий магазин з історіями на будь-який смак.">
+    <title>Open Shelf – книжковий магазин</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/" aria-label="Open Shelf – головна">
+                <img class="brand-icon" src="/favicon.ico" alt="" width="35" height="35">
+                <span>Open Shelf</span>
+            </a>
+            <nav aria-label="Головна навігація">
+                <a href="/#catalog" aria-current="page">Каталог</a>
+                <a href="/tools">Інструменти</a>
+                <a href="/manage">Облік</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <p class="eyebrow">Книжковий магазин</p>
+                    <h1>Історії починаються<br><em>з відкритої полиці.</em></h1>
+                    <p class="hero-copy">Від пригодницьких світів до захопливих розповідей про минуле – знайдіть книгу, яка залишиться з вами надовго.</p>
+                    <div class="hero-actions">
+                        <a class="primary-link" href="#catalog">Переглянути каталог</a>
+                        <a class="hero-secondary-link" href="/tools">Відкрити інструменти</a>
+                    </div>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="book-shape shape-one"><span>ЧАС<br>ІСТОРІЙ</span></div>
+                    <div class="book-shape shape-two"><span>НОВІ<br>СВІТИ</span></div>
+                    <div class="book-shape shape-three"><span>СЛОВО<br>ЗА СЛОВОМ</span></div>
+                    <div class="shelf-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container" id="message" role="status" aria-live="polite" hidden></div>
+
+        <section id="catalog" class="container section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Каталог</p>
+                    <h2>Знайдіть наступну книгу</h2>
+                </div>
+                <p id="catalog-count" class="muted">Завантаження...</p>
+            </div>
+            <div class="catalog-controls">
+                <label for="catalog-search">Пошук у каталозі
+                    <input id="catalog-search" type="search" placeholder="Назва, автор або видавництво">
+                </label>
+                <label for="catalog-sort">Сортування
+                    <select id="catalog-sort">
+                        <option value="default">За замовчуванням</option>
+                        <option value="title">За назвою</option>
+                        <option value="price-asc">Спочатку дешевші</option>
+                        <option value="price-desc">Спочатку дорожчі</option>
+                    </select>
+                </label>
+            </div>
+            <div class="catalog-layout">
+                <aside class="department-panel">
+                    <h3>Відділи</h3>
+                    <div id="departments" class="department-list" aria-label="Фільтр за відділом"></div>
+                </aside>
+                <div id="book-grid" class="book-grid" aria-live="polite"></div>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="book-dialog" class="book-dialog" aria-labelledby="detail-title">
+        <div class="dialog-shell">
+            <button id="dialog-close" class="dialog-close" type="button" aria-label="Закрити подробиці">×</button>
+            <div class="dialog-heading">
+                <p class="eyebrow">Деталі книги</p>
+                <h2 id="detail-title"></h2>
+            </div>
+            <div id="dialog-message" role="status" aria-live="polite" hidden></div>
+            <div class="detail-grid">
+                <article class="detail-card">
+                    <div id="detail-cover" class="detail-cover"></div>
+                    <div class="detail-meta">
+                        <p id="detail-department" class="eyebrow"></p>
+                        <p id="detail-author" class="author-line"></p>
+                        <dl id="detail-facts"></dl>
+                        <p id="detail-description" class="muted"></p>
+                    </div>
+                </article>
+                <div class="detail-side">
+                    <article class="sale-card">
+                        <p class="eyebrow">Каса</p>
+                        <h3>Оформити продаж</h3>
+                        <p class="muted">Оберіть працівника та кількість примірників.</p>
+                        <form id="sale-form">
+                            <label for="employee">Працівник</label>
+                            <select id="employee" name="employee_id" required></select>
+                            <label for="quantity">Кількість примірників</label>
+                            <input id="quantity" name="quantity" type="number" min="1" value="1" required>
+                            <button type="submit" class="button">Створити чек</button>
+                        </form>
+                    </article>
+                    <article class="sales-card">
+                        <h3>Історія продажів</h3>
+                        <div id="sales-list" class="sales-list"></div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+</body>
+</html>

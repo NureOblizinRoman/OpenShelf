@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Облік книг, працівників і продажів Open Shelf.">
+    <title>Облік – Open Shelf</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/manage.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/" aria-label="Open Shelf – головна">
+                <img class="brand-icon" src="/favicon.ico" alt="" width="35" height="35">
+                <span>Open Shelf</span>
+            </a>
+            <nav aria-label="Головна навігація">
+                <a href="/#catalog">Каталог</a>
+                <a href="/tools">Інструменти</a>
+                <a href="/manage" aria-current="page">Облік</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="manage-hero">
+            <div class="container">
+                <p class="eyebrow">Облік магазину</p>
+                <h1>Усе на своїх <em>полицях.</em></h1>
+                <p>Керуйте каталогом, працівниками та продажами. Переглядайте зміни й події магазину.</p>
+            </div>
+        </section>
+
+        <section class="container section manage-content">
+            <div id="manage-message" role="status" aria-live="polite" hidden></div>
+            <div id="manage-tabs" class="manage-tabs" role="tablist" aria-label="Розділи обліку"></div>
+            <div class="manage-panel">
+                <div class="manage-heading">
+                    <div>
+                        <h2 id="manage-title"></h2>
+                        <p id="manage-count" class="muted"></p>
+                    </div>
+                    <div class="manage-buttons">
+                        <button id="refresh-rows" class="button-secondary" type="button">Оновити</button>
+                        <button id="add-row" class="button" type="button">Додати запис</button>
+                    </div>
+                </div>
+                <div class="manage-tools">
+                    <label>Пошук
+                        <input id="table-search" type="search" placeholder="Знайти у списку">
+                    </label>
+                    <label>Фільтр за полем
+                        <select id="filter-column"></select>
+                    </label>
+                </div>
+                <p id="manage-note" class="manage-note" hidden></p>
+                <div id="manage-table" class="manage-table" aria-live="polite"></div>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="receipt-dialog" class="receipt-dialog" aria-labelledby="receipt-title">
+        <div class="receipt-heading">
+            <div>
+                <h2 id="receipt-title"></h2>
+                <p id="receipt-summary" class="muted"></p>
+            </div>
+            <button id="receipt-close" class="dialog-close" type="button" aria-label="Закрити">×</button>
+        </div>
+        <p id="receipt-message" role="status" aria-live="polite" hidden></p>
+        <div id="receipt-items" class="receipt-items"></div>
+        <button id="add-item" class="button" type="button">Додати книгу до чека</button>
+    </dialog>
+
+    <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-title">
+        <form id="edit-form">
+            <div class="edit-heading">
+                <h2 id="edit-title"></h2>
+                <button id="edit-close" class="dialog-close" type="button" aria-label="Закрити">×</button>
+            </div>
+            <p id="edit-message" role="alert" hidden></p>
+            <div id="edit-fields" class="edit-fields"></div>
+            <div class="edit-actions">
+                <button id="edit-cancel" class="button-secondary" type="button">Скасувати</button>
+                <button id="edit-save" class="button" type="submit">Зберегти</button>
+            </div>
+        </form>
+    </dialog>
+
+</body>
+</html>

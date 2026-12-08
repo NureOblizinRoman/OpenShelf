@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Інструменти для роботи з книгами, цінами та продажами Open Shelf.">
+    <title>Інструменти – Open Shelf</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/tools.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/" aria-label="Open Shelf – головна">
+                <img class="brand-icon" src="/favicon.ico" alt="" width="35" height="35">
+                <span>Open Shelf</span>
+            </a>
+            <nav aria-label="Головна навігація">
+                <a href="/#catalog">Каталог</a>
+                <a href="/tools" aria-current="page">Інструменти</a>
+                <a href="/manage">Облік</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="discover-hero">
+            <div class="container">
+                <p class="eyebrow">Інструменти</p>
+                <h1>Книги, ціни<br><em>та продажі.</em></h1>
+                <p>Шукайте книги за ціною й відділом, переглядайте продажі та керуйте знижками.</p>
+            </div>
+        </section>
+
+        <section class="container section discover-content">
+            <div id="message" role="status" aria-live="polite" hidden></div>
+            <div class="functions-grid">
+                <article class="function-card">
+                    <h2>Скільки книг у вашому бюджеті?</h2>
+                    <form id="cheap-form" class="inline-form">
+                        <label for="max-price">Ціна, грн</label>
+                        <div class="form-row">
+                            <input id="max-price" type="number" min="0.01" step="0.01" value="300" required>
+                            <button class="button" type="submit">Порахувати</button>
+                        </div>
+                    </form>
+                    <p id="cheap-result" class="function-result" aria-live="polite">–</p>
+                </article>
+                <article class="function-card">
+                    <h2>Книги дешевше середньої ціни</h2>
+                    <button id="below-average-refresh" class="button" type="button">Порахувати</button>
+                    <p id="below-average-result" class="function-result" aria-live="polite">–</p>
+                </article>
+                <article class="function-card">
+                    <h2>Книги обраного відділу</h2>
+                    <form id="department-function-form" class="inline-form">
+                        <label for="function-department">Відділ</label>
+                        <div class="form-row">
+                            <select id="function-department" required></select>
+                            <button class="button" type="submit">Показати</button>
+                        </div>
+                    </form>
+                    <div id="department-result" class="function-table" aria-live="polite"></div>
+                </article>
+                <article class="function-card">
+                    <h2>Найбільші продажі видавництва</h2>
+                    <form id="publisher-function-form" class="inline-form">
+                        <label for="function-publisher">Видавництво</label>
+                        <div class="form-row">
+                            <select id="function-publisher" required></select>
+                            <button class="button" type="submit">Показати</button>
+                        </div>
+                    </form>
+                    <div id="publisher-result" class="function-table" aria-live="polite"></div>
+                </article>
+                <article class="function-card function-card--wide">
+                    <h2>Знижка на книги відділу</h2>
+                    <form id="discount-form" class="inline-form">
+                        <div class="discount-fields">
+                            <label for="discount-department">Відділ
+                                <select id="discount-department" required></select>
+                            </label>
+                            <label for="discount-percent">Знижка, %
+                                <input id="discount-percent" type="number" min="0.01" max="99.99" step="0.01" value="10" required>
+                            </label>
+                            <button class="button" type="submit">Застосувати знижку</button>
+                        </div>
+                    </form>
+                    <p id="discount-result" class="muted" role="status" aria-live="polite"></p>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
